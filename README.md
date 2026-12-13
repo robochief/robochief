@@ -2,8 +2,6 @@
 
   **A holonomic robot built to move fast.**
 
-  ![RoboChief](https://robochief.github.io/static/images/exploded.jpg)
-
   RoboChief is a compact, affordable research platform with three omni wheels for **agile indoor robotics**. It
   combines commodity hardware with a **ROS 2** software stack, for research on high-speed navigation,
   trajectory
