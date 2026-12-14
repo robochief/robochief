@@ -39,17 +39,21 @@ ros2 launch robochief_nav2_bringup warehouse.launch.py
 
 ## How the repositories fit together
 
-```
- robochief-nav2  +  robochief-nav2-plugins        decides where to drive
-                    │
-                    │ /cmd_vel   ▲ /odom, TF
-                    ▼            │
-          robochief-ros2-control                  turns velocities into wheel speeds
-              │              │
-              ▼              ▼
-         real robot    robochief-gazebo           moves, for real or in simulation
-                             ▲
-                  robochief-description           what the robot looks like
+```mermaid
+flowchart TD
+    plugins["<b>robochief-nav2-plugins</b><br/>planner, controller, costmap layer"]
+    nav2["<b>robochief-nav2</b><br/>decides where to drive"]
+    control["<b>robochief-ros2-control</b><br/>turns velocities into wheel speeds"]
+    robot(["Real robot"])
+    gazebo["<b>robochief-gazebo</b><br/>simulated robot and warehouse"]
+    description["<b>robochief-description</b><br/>robot model and meshes"]
+
+    plugins -->|"included as submodule"| nav2
+    nav2 -->|"/cmd_vel"| control
+    control -->|"/odom, TF"| nav2
+    control <-->|"CAN or USB"| robot
+    control <-->|"simulated wheels"| gazebo
+    description -->|"meshes and dimensions"| gazebo
 ```
 
 The simulation uses the same drive controller as the real robot. Code that drives on `/cmd_vel` and reads `/odom`
